@@ -162,9 +162,18 @@ function preview(index){
 // The six-column sheet starts at -40° and advances in 5° steps.
 function showAngle(angle){
  const index=angles.indexOf(angle);
- const column=index%6;
- const row=Math.floor(index/6);
- $('head').style.backgroundPosition=(column*20)+'% '+(row*50)+'%';
+ const sheet=$('angleSheet');
+ const head=$('head');
+ const draw=()=>{
+  const width=sheet.naturalWidth/6;
+  const height=sheet.naturalHeight/3;
+  const context=head.getContext('2d');
+  context.clearRect(0,0,head.width,head.height);
+  context.drawImage(sheet,(index%6)*width,Math.floor(index/6)*height,width,height,
+                    0,0,head.width,head.height);
+ };
+ if(sheet.complete && sheet.naturalWidth)draw();
+ else sheet.onload=draw;
  $('pointer').setAttribute('transform','rotate('+angle+' 180 250)');
 }
 $('dismiss').onclick=()=>$('zoom').close();

@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="session" content="__TOKEN__"><title>SelfiePreference · 나의 셀카 각도</title>
-<link rel="preload" as="image" href="/angles.webp">
 <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
 </head>
 <body>
@@ -74,7 +73,8 @@
 </section>
 <section id="result" hidden>
 <article class="best">
-  <div id="portrait" aria-hidden="true"><div id="head"></div></div>
+  <div id="portrait" aria-hidden="true"><img id="angleSheet" hidden src="/angles.webp" alt="">
+    <canvas id="head" width="540" height="480"></canvas></div>
   <div class="bestCopy">
     <div class="bestLabel">✦　나의 베스트 앵글</div>
     <h2><span id="side"></span> <strong id="degrees"></strong></h2>

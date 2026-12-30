@@ -1,9 +1,11 @@
 """Loopback only. Each launch and browser tab has an isolated capture token."""
 import http.server as http, json,secrets,sys,threading,traceback,time,webbrowser,os
 from pathlib import Path
+from base64 import b64encode
 from v3_engine import Engine,Session,create_models,encode_preview,ROOT,cv2,np
 from http.cookies import SimpleCookie
 assets=ROOT/'web_v3'
+angle_sheet = b'data:image/webp;base64,' + b64encode((assets/'angles.webp').read_bytes())
 guard=threading.Lock()
 compute=threading.Lock()
 engine=det=mesh=current=None
@@ -69,7 +71,9 @@ class Handler(http.BaseHTTPRequestHandler):
         except (ConnectionError,OSError):pass
     def do_GET(self):
         if self.headers.get('Host')!=self.server.host:return self.reply({},status=403)
-        if self.path=='/':return self.reply((assets/'index.html').read_bytes().replace(b'__TOKEN__',token.encode()),'text/html')
+        if self.path=='/':
+            page = (assets/'index.html').read_bytes().replace(b'__TOKEN__',token.encode())
+            return self.reply(page.replace(b'/angles.webp', angle_sheet),'text/html')
         for file,mime in [('app.js','text/javascript'),('angles.webp','image/webp'),('style.css','text/css'),('mark.svg','image/svg+xml')]:
             if self.path=='/'+file:return self.reply((assets/file).read_bytes(),mime)
         self.reply({},status=404)

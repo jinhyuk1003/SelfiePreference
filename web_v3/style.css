@@ -51,11 +51,7 @@ summary{cursor:pointer;color:var(--green);font-weight:bold}details p{font-size:1
  position:relative;min-height:clamp(295px,29vw,358px);padding:0;border:0;
  background:radial-gradient(ellipse 50% 58% at 50% 48%,#43776b,transparent);
 }
-#portrait{display:grid;place-items:center}
-#head{
- width:min(100%,clamp(284px,32vw,402px));aspect-ratio:9/8;
- background:no-repeat url("/angles.webp") 40% 50% / 600% 300%;
-}
+#head{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #strip img,#largePhoto{display:block;width:100%;transform:scaleX(-1)}
 .bestCopy{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px}
 .bestLabel{font-size:clamp(16px,1.6vw,21px);color:#ffbf95;font-weight:700}
@@ -90,7 +86,6 @@ summary{cursor:pointer;color:var(--green);font-weight:bold}details p{font-size:1
  #result{padding-top:14px}
  .best{grid-template-columns:1fr}
  #portrait{min-height:0;aspect-ratio:1.38;width:100%}
- #head{width:81%}
  .bestCopy{padding:14px}
  .best h2{font-size:40px;margin:0 0 6px}
  #dial{width:80%}
