@@ -3,6 +3,9 @@
 !/.gitignore
 !/README.md
 !/requirements.txt
+!/requirements-macos.txt
+!/SelfiePreference_v3.command
+!/.gitattributes
 !/prepare_models.py
 !/SelfiePreference_v3.cmd
 !/src/
