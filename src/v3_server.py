@@ -70,7 +70,7 @@ class Handler(http.BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get('Host')!=self.server.host:return self.reply({},status=403)
         if self.path=='/':return self.reply((assets/'index.html').read_bytes().replace(b'__TOKEN__',token.encode()),'text/html')
-        for file,mime in [('app.js','text/javascript'),('portrait.js','text/javascript'),('style.css','text/css'),('mark.svg','image/svg+xml')]:
+        for file,mime in [('app.js','text/javascript'),('angles.webp','image/webp'),('style.css','text/css'),('mark.svg','image/svg+xml')]:
             if self.path=='/'+file:return self.reply((assets/file).read_bytes(),mime)
         self.reply({},status=404)
     def do_POST(self):

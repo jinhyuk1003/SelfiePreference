@@ -15,7 +15,7 @@
 /web_v3/*
 !/web_v3/index.html
 !/web_v3/app.js
-!/web_v3/portrait.js
+!/web_v3/angles.webp
 !/web_v3/style.css
 !/web_v3/mark.svg
 !/weights/

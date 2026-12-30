@@ -28,7 +28,6 @@ function clear(){
  if(old)api('clear','',old,true).catch(()=>{});
  $('photos').replaceChildren();$('strip').replaceChildren();
  $('zoom').close();
- anglePreview.stop();
  $('largePhoto').removeAttribute('src');
  $('compare').open=false;
  photos={};favorite=null;setDir(0);$('weight').disabled=false;$('weight').value=30;txt('pct','30%');txt('saved','');
@@ -160,8 +159,14 @@ function preview(index){
  $('nextPhoto').disabled=index===angles.length-1;
  if(!$('zoom').open)$('zoom').showModal();
 }
-const anglePreview=createAnglePreview($('head'),$('pointer'));
-$('portrait').onclick=()=>anglePreview.play(recommended);
+// The six-column sheet starts at -40° and advances in 5° steps.
+function showAngle(angle){
+ const index=angles.indexOf(angle);
+ const column=index%6;
+ const row=Math.floor(index/6);
+ $('head').style.backgroundPosition=(column*20)+'% '+(row*50)+'%';
+ $('pointer').setAttribute('transform','rotate('+angle+' 180 250)');
+}
 $('dismiss').onclick=()=>$('zoom').close();
 $('prevPhoto').onclick=()=>preview(previewIndex-1);
 $('nextPhoto').onclick=()=>preview(previewIndex+1);
@@ -190,7 +195,7 @@ function render(s){
 
  txt('side',recommended===0?'정면':recommended>0?'왼얼사':'오얼사');
  txt('degrees',recommended===0?'':Math.abs(recommended)+'°');
- anglePreview.play(recommended);
+ showAngle(recommended);
  $('personalNote').hidden=recommended===result.angle;
  strip.replaceChildren();
  angles.forEach((angle,index)=>{
@@ -213,7 +218,7 @@ function render(s){
  txt('saved','');
  $('save').disabled=false;
 }
-$('edit').onclick=()=>{anglePreview.stop();show('choose');poll(key)};
+$('edit').onclick=()=>{show('choose');poll(key)};
 $('save').onclick=async()=>{
  const id=key;$('save').disabled=true;
  try{const d=await api('save','',id);if(id===key)txt('saved','저장 완료  ·  '+d.path)}
