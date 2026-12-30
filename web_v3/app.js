@@ -14,6 +14,8 @@ async function api(path,body='',tab=key,keepalive=false){
 }
 function show(page){
  stage=page;
+ $('retake').hidden=page!=='result';
+ document.querySelector('.privacy').hidden=page==='result';
  for(const id of ['home','capture','choose','result','steps'])$(id).hidden=(id==='steps'?'home':id)!==page;
  $('error').hidden=true;window.scrollTo(0,0);
 }
@@ -24,7 +26,11 @@ function stop(){
 function clear(){
  const old=key;key='';version++;active=false;busy=false;stop();
  if(old)api('clear','',old,true).catch(()=>{});
- $('photos').replaceChildren();$('cards').replaceChildren();
+ $('photos').replaceChildren();$('strip').replaceChildren();
+ $('zoom').close();
+ $('winner').removeAttribute('src');
+ $('largePhoto').removeAttribute('src');
+ $('compare').open=false;
  photos={};favorite=null;setDir(0);$('weight').disabled=false;$('weight').value=30;txt('pct','30%');txt('saved','');
  $('go').hidden=false;$('go').disabled=true;
  $('resultBtn').disabled=false;$('start').disabled=false;$('save').disabled=false;
@@ -131,25 +137,81 @@ $('resultBtn').onclick=async()=>{
  }catch(e){if(id===key)fail(e)}
  finally{if(id===key){busy=false;$('weight').disabled=false;$('resultBtn').disabled=false;txt('resultBtn','추천 결과 보기 →')}}
 };
-function card(label,t,desc){
- const el=document.createElement('article');el.className='card';
- const im=new Image();im.src=photos[t];im.alt=fmt(t);
- const copy=document.createElement('div');
- for(const [tag,text] of [['small',label],['h2',fmt(t)],['p',desc]]){
-  if(!text)continue;
-  const item=document.createElement(tag);item.textContent=text;copy.append(item);
- }
- el.append(im,copy);$('cards').append(el);
+const angles=Array.from({length:17},(_,i)=>5*i-40);
+let recommended=0;
+let previewIndex=0;
+for(let degree=-40;degree<=40;degree+=2){
+ const tick=document.createElementNS('http://www.w3.org/2000/svg','line');
+ tick.setAttribute('x1',180);
+ tick.setAttribute('x2',180);
+ tick.setAttribute('y1',10);
+ tick.setAttribute('y2',degree===0?68:degree%10===0?22:16);
+ tick.setAttribute('transform','rotate('+degree+' 180 250)');
+ $('marks').append(tick);
 }
+
+function preview(index){
+ previewIndex=index;
+ const angle=angles[index];
+ $('largePhoto').src=photos[angle];
+ txt('zoomTitle',fmt(angle)+(angle===recommended?' · 추천':''));
+ txt('position',(index+1)+' / '+angles.length);
+ $('prevPhoto').disabled=index===0;
+ $('nextPhoto').disabled=index===angles.length-1;
+ if(!$('zoom').open)$('zoom').showModal();
+}
+$('portrait').onclick=()=>preview(angles.indexOf(recommended));
+$('dismiss').onclick=()=>$('zoom').close();
+$('prevPhoto').onclick=()=>preview(previewIndex-1);
+$('nextPhoto').onclick=()=>preview(previewIndex+1);
+$('zoom').onkeydown=event=>{
+ if(event.key==='ArrowLeft')$('prevPhoto').click();
+ if(event.key==='ArrowRight')$('nextPhoto').click();
+};
+
+const strip=$('strip');
+function updateArrows(){
+ $('earlier').disabled=strip.scrollLeft<=1;
+ $('later').disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-1;
+}
+strip.onscroll=updateArrows;
+new ResizeObserver(updateArrows).observe(strip);
+function scrollGallery(direction){
+ const step=strip.children[1].offsetLeft-strip.children[0].offsetLeft;
+ strip.scrollBy({left:direction*step*Math.max(1,Math.floor(strip.clientWidth/step)),behavior:'smooth'});
+}
+$('earlier').onclick=()=>scrollGallery(-1);
+$('later').onclick=()=>scrollGallery(1);
+
 function render(s){
  const result=s.results['A-Q'];
- const explanation=result.custom===result.angle
-  ? ''
-  : '비슷하게 잘 나온 사진들 중에서 취향을 반영해 이 각도를 골랐어요.';
- $('cards').replaceChildren();
+ recommended=result.custom;
+ $('winner').src=photos[recommended];
+ $('winner').alt=fmt(recommended);
+ txt('side',recommended===0?'정면':recommended>0?'왼얼사':'오얼사');
+ txt('degrees',recommended===0?'':Math.abs(recommended)+'°');
+ $('pointer').setAttribute('transform','rotate('+recommended+' 180 250)');
+ $('personalNote').hidden=recommended===result.angle;
+ strip.replaceChildren();
+ angles.forEach((angle,index)=>{
+  const tile=document.createElement('button');
+  const image=new Image();
+  image.src=photos[angle];
+  image.alt='';
+  tile.append(image,fmt(angle));
+  if(angle===recommended)tile.setAttribute('aria-current','true');
+  tile.setAttribute('aria-label',fmt(angle)+(angle===recommended?' 추천':'')+' 사진 확대');
+  tile.onclick=()=>preview(index);
+  strip.append(tile);
+ });
+ requestAnimationFrame(()=>{
+  const selected=strip.querySelector('[aria-current]');
+  if(!selected)return;
+  strip.scrollLeft=selected.offsetLeft-(strip.clientWidth-selected.offsetWidth)/2;
+  updateArrows();
+ });
  txt('saved','');
  $('save').disabled=false;
- card('추천 각도',result.custom,explanation);
 }
 $('edit').onclick=()=>{show('choose');poll(key)};
 $('save').onclick=async()=>{

@@ -7,7 +7,7 @@
 </head>
 <body>
 <header><div class="logo"><img src="/mark.svg" alt="">SelfiePreference <small>V3</small></div>
-<div class="privacy"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 116 0v2m-3 3v3"/></svg>내 컴퓨터에서만 분석</div></header>
+<div class="privacy"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 116 0v2m-3 3v3"/></svg>내 컴퓨터에서만 분석</div><button id="retake" class="reset" hidden>↻　다시 촬영</button></header>
 <main>
 <section id="home" class="hero">
 <div class="intro">
@@ -22,14 +22,14 @@
 <defs>
 <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#97b6ac"/></pattern>
 <pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M2 20h2M14 6h1" stroke="#fff" opacity=".28"/></pattern>
-<clipPath id="portrait"><rect x="113" y="59" width="270" height="284" rx="8"/></clipPath>
+<clipPath id="coverMask"><rect x="113" y="59" width="270" height="284" rx="8"/></clipPath>
 </defs>
 <rect x="12" y="56" width="476" height="338" rx="120" fill="url(#dots)"/>
 <g transform="rotate(10 265 225)"><rect x="135" y="46" width="307" height="360" rx="14" fill="#18423d"/><rect x="151" y="62" width="275" height="286" rx="7" fill="#74b3a4"/><path d="M362 369h52" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
 <g transform="rotate(-7 245 214)">
 <rect x="100" y="52" width="306" height="360" rx="13" fill="#183e38" opacity=".15"/>
 <rect x="95" y="42" width="306" height="360" rx="13" fill="#fffef8" stroke="#193d37" stroke-width="2"/>
-<g clip-path="url(#portrait)">
+<g clip-path="url(#coverMask)">
 <rect x="113" y="59" width="270" height="284" fill="#ffb58d"/>
 <circle cx="260" cy="210" r="117" fill="#ffdbb3"/>
 <path d="M158 354c9-49 48-44 27-96-20-48-15-120 22-142 40-25 107-13 116 39 7 48-29 82-7 119 25 41 12 77 12 77" fill="#183c38"/>
@@ -72,15 +72,41 @@
 <div class="bar"><div><b id="progress" role="status"></b><progress max="1" value="0"></progress></div><button id="resultBtn" class="primary">추천 결과 보기 <span>→</span></button></div>
 </section>
 <section id="result" hidden>
-<div class="sectiontitle"><div><small>03　/　내 각도</small><h2>이번 촬영의 추천 각도</h2></div><button class="reset">다시 촬영</button></div>
-<div id="cards"></div>
+<article class="best">
+  <button id="portrait" aria-label="추천 사진 확대"><img id="winner" alt=""></button>
+  <div class="bestCopy">
+    <div class="bestLabel">✦　나의 베스트 앵글</div>
+    <h2><span id="side"></span> <strong id="degrees"></strong></h2>
+    <svg id="dial" viewBox="0 0 360 106" aria-hidden="true">
+      <g id="marks" stroke="#f7f7ef"></g>
+      <g id="pointer" fill="#ff9061" stroke="#ff9061">
+        <path d="M180 10V68" stroke-width="3"/><circle cx="180" cy="10" r="4"/>
+      </g>
+      <g fill="#fffefa" text-anchor="middle" font-size="12">
+        <text x="32" y="100">오얼사 40°</text><text x="180" y="91">정면</text><text x="328" y="100">왼얼사 40°</text>
+      </g>
+    </svg>
+    <p id="personalNote">비슷하게 잘 나온 사진들 중에서 취향을 반영해 골랐어요.</p>
+  </div>
+</article>
+<div class="galleryTitle">
+  <h3>각도별로 비교해 보기</h3>
+  <div><button id="earlier" aria-label="이전 사진들">‹</button> <button id="later" aria-label="다음 사진들">›</button></div>
+</div>
+<div id="strip" aria-label="촬영한 각도별 사진" role="group"></div>
+<dialog id="zoom" aria-labelledby="zoomTitle">
+  <div class="bar"><b id="zoomTitle"></b><button id="dismiss" aria-label="닫기" autofocus>×</button></div>
+  <img id="largePhoto" alt="">
+  <div class="bar"><button id="prevPhoto">‹ 이전</button><span id="position"></span><button id="nextPhoto">다음 ›</button></div>
+</dialog>
+<div class="resultTools">
 <details id="compare">
   <summary>어떻게 추천하나요?</summary>
   <p>같은 각도에서 찍은 양쪽 얼굴을 비교한 뒤, 더 잘 나온 쪽에서 한 장을 골라요. 양쪽이 비슷하면 정면을 포함해 모든 사진을 살펴봐요.</p>
   <p>비슷하게 잘 나온 사진이 여러 장이면 고른 사진과 선호하는 방향을 참고해요.</p>
 </details>
-<div class="actions"><button id="edit">취향 변경</button><button id="save" class="primary">사진 17쌍과 결과 저장</button></div><p id="saved"></p>
+<div class="actions"><button id="edit">취향 변경</button><button id="save" class="primary">결과 저장</button></div></div><p id="saved"></p>
 </section>
 <div id="error" hidden role="alert"><span></span><button class="reset">처음으로</button></div>
-<footer><span>SelfiePreference　·　KHUDA CV</span><span>사진은 저장 버튼을 눌러야 파일로 남아요.</span></footer>
+<footer><span>SelfiePreference　·　KHUDA CV</span><span>결과 저장 시 사진 17쌍과 분석 결과가 내 기기에 저장돼요.</span></footer>
 </main></body></html>
