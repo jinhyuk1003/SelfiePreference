@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="session" content="__TOKEN__"><title>SelfiePreference · 나의 셀카 각도</title>
-<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script src="/portrait.js" defer></script><script src="/app.js" defer></script>
 </head>
 <body>
 <header><div class="logo"><img src="/mark.svg" alt="">SelfiePreference <small>V3</small></div>
@@ -73,7 +73,9 @@
 </section>
 <section id="result" hidden>
 <article class="best">
-  <button id="portrait" aria-label="추천 사진 확대"><img id="winner" alt=""></button>
+  <button id="portrait" aria-label="추천 각도 회전 다시 보기" title="회전 다시 보기">
+    <canvas id="head" width="540" height="480" aria-hidden="true"></canvas>
+  </button>
   <div class="bestCopy">
     <div class="bestLabel">✦　나의 베스트 앵글</div>
     <h2><span id="side"></span> <strong id="degrees"></strong></h2>

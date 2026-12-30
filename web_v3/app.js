@@ -28,7 +28,7 @@ function clear(){
  if(old)api('clear','',old,true).catch(()=>{});
  $('photos').replaceChildren();$('strip').replaceChildren();
  $('zoom').close();
- $('winner').removeAttribute('src');
+ anglePreview.stop();
  $('largePhoto').removeAttribute('src');
  $('compare').open=false;
  photos={};favorite=null;setDir(0);$('weight').disabled=false;$('weight').value=30;txt('pct','30%');txt('saved','');
@@ -160,7 +160,8 @@ function preview(index){
  $('nextPhoto').disabled=index===angles.length-1;
  if(!$('zoom').open)$('zoom').showModal();
 }
-$('portrait').onclick=()=>preview(angles.indexOf(recommended));
+const anglePreview=createAnglePreview($('head'),$('pointer'));
+$('portrait').onclick=()=>anglePreview.play(recommended);
 $('dismiss').onclick=()=>$('zoom').close();
 $('prevPhoto').onclick=()=>preview(previewIndex-1);
 $('nextPhoto').onclick=()=>preview(previewIndex+1);
@@ -186,11 +187,10 @@ $('later').onclick=()=>scrollGallery(1);
 function render(s){
  const result=s.results['A-Q'];
  recommended=result.custom;
- $('winner').src=photos[recommended];
- $('winner').alt=fmt(recommended);
+
  txt('side',recommended===0?'정면':recommended>0?'왼얼사':'오얼사');
  txt('degrees',recommended===0?'':Math.abs(recommended)+'°');
- $('pointer').setAttribute('transform','rotate('+recommended+' 180 250)');
+ anglePreview.play(recommended);
  $('personalNote').hidden=recommended===result.angle;
  strip.replaceChildren();
  angles.forEach((angle,index)=>{
@@ -213,7 +213,7 @@ function render(s){
  txt('saved','');
  $('save').disabled=false;
 }
-$('edit').onclick=()=>{show('choose');poll(key)};
+$('edit').onclick=()=>{anglePreview.stop();show('choose');poll(key)};
 $('save').onclick=async()=>{
  const id=key;$('save').disabled=true;
  try{const d=await api('save','',id);if(id===key)txt('saved','저장 완료  ·  '+d.path)}
