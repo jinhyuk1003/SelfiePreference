@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="__TOKEN__"><title>SelfiePreference · 나의 셀카 각도</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="logo"><img src="/mark.svg" alt="">SelfiePreference <small>V3</small></div>
+<div class="privacy"><svg width="15" height="17" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M5 7V5a3 3 0 116 0v2m-3 3v3"/></svg>내 컴퓨터에서만 분석</div></header>
+<main>
+<section id="home" class="hero">
+<div class="intro">
+<div class="kicker"><i></i> SELFIE ANGLE GUIDE</div>
+<h1>나에게 어울리는<br><em>셀카 각도</em> 찾기</h1>
+<p>정면에서 양쪽으로 고개를 천천히 돌려 보세요.<br>17개 각도 중 어느 쪽이 잘 나오는지 비교해 드려요.</p>
+<button class="primary" id="start">카메라 미리보기 <span>→</span></button>
+<div class="note">카메라 권한이 필요해요. 영상은 녹화하지 않아요.</div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 500 458" fill="none">
+<defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#97b6ac"/></pattern>
+<pattern id="grain" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M2 20h2M14 6h1" stroke="#fff" opacity=".28"/></pattern>
+<clipPath id="portrait"><rect x="113" y="59" width="270" height="284" rx="8"/></clipPath>
+</defs>
+<rect x="12" y="56" width="476" height="338" rx="120" fill="url(#dots)"/>
+<g transform="rotate(10 265 225)"><rect x="135" y="46" width="307" height="360" rx="14" fill="#18423d"/><rect x="151" y="62" width="275" height="286" rx="7" fill="#74b3a4"/><path d="M362 369h52" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="rotate(-7 245 214)">
+<rect x="100" y="52" width="306" height="360" rx="13" fill="#183e38" opacity=".15"/>
+<rect x="95" y="42" width="306" height="360" rx="13" fill="#fffef8" stroke="#193d37" stroke-width="2"/>
+<g clip-path="url(#portrait)">
+<rect x="113" y="59" width="270" height="284" fill="#ffb58d"/>
+<circle cx="260" cy="210" r="117" fill="#ffdbb3"/>
+<path d="M158 354c9-49 48-44 27-96-20-48-15-120 22-142 40-25 107-13 116 39 7 48-29 82-7 119 25 41 12 77 12 77" fill="#183c38"/>
+<path d="M127 359c3-52 59-70 94-74l50-2c50 8 80 39 90 76" fill="#237b70"/>
+<path d="M159 318c23 21 56 23 64 12m94-23-15 31m-118-36c9 15 26 20 36 20" stroke="#85c5af" stroke-width="4"/>
+<path d="M216 222l-5 64c-12 25 69 34 65-1l-18-62" fill="#e58d6e"/>
+<path d="M213 243q8 34 53 38l-4-42" fill="#c96852"/>
+<path d="M221 140q69-26 84 29l4 33 13 26q0 4-14 6c-5 25-14 41-28 42-25-1-49-25-58-37-32 10-43-42-13-38l2-26" fill="#ffb18c" stroke="#153b36" stroke-width="2.5"/>
+<path d="M197 203q8-8 21 8l5 9c-1-23 32-25 46-64 13 20 39 17 44 44 13-40-13-93-62-84-45 7-64 32-54 87" fill="#183c38"/>
+<path d="M187 193q-1-50 44-61m-35 41q6-20 26-28" stroke="#3e6961" stroke-width="3" stroke-linecap="round"/>
+<g stroke="#183c38" stroke-width="3.5" stroke-linecap="round">
+<path d="M259 195q12-8 23-3m12 2 9 3m-43 12 3 2q10-5 16-1m18 1 6 2m-20 32q10 6 18 0m-99-33q8-4 12 10"/></g>
+<ellipse cx="272" cy="214" rx="3.6" ry="5.4" fill="#183c38"/><ellipse cx="301" cy="216" rx="2.4" ry="4.1" fill="#183c38"/>
+<ellipse cx="255" cy="232" rx="14" ry="7" fill="#f17964" opacity=".7"/>
+<circle cx="210" cy="236" r="6" fill="#ffdf83" stroke="#173c38" stroke-width="2"/>
+<rect x="113" y="59" width="270" height="284" fill="url(#grain)"/>
+<path d="M137 111V84h27m168 0h27v27m0 179v27h-27m-168 0h-27v-27" stroke="white" stroke-width="4"/>
+</g>
+<path d="M130 370h236" stroke="#b4c7c0" stroke-width="2"/><path d="M248 361v18m-59-14v10m118-10v10" stroke="#173c38" stroke-width="2"/>
+<circle cx="307" cy="370" r="9" fill="#f66140"/></g>
+<g fill="#ff7049" stroke="#173c38" stroke-width="2"><path d="M86 24q5 45 48 49-42 4-48 48-5-43-47-48 42-5 47-49Z"/><path d="M420 257q3 28 30 31-26 3-30 31-4-28-30-31 26-3 30-31Z"/></g>
+<g transform="rotate(-9 388 374)"><rect x="325" y="350" width="125" height="53" rx="26" fill="#ffdf83" stroke="#173c38" stroke-width="2"/><text x="387" y="384" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="24" fill="#173c38">± 40°</text></g></svg>
+</div>
+</section>
+<div id="steps"><div><b>01</b>각도별 자동 촬영</div><div><b>02</b>선호 사진 선택</div><div><b>03</b>내 각도 확인</div></div>
+<section id="capture" hidden>
+<div class="sectiontitle"><div><small>01　/　촬영</small><h2 id="goal">정면을 바라보세요</h2></div><button class="reset">취소</button></div>
+<div class="camera"><div class="screen"><video autoplay playsinline muted></video><div class="oval"></div><div id="actual"></div></div>
+<div class="guide"><small id="counter">미리보기</small><h2 id="motion">카메라 준비 중</h2><p id="hint" role="status">카메라 권한을 허용해 주세요.</p>
+<div id="ticks"></div><div class="ends"><span>← 왼쪽으로 회전</span><span>오른쪽으로 회전 →</span></div>
+<p class="fine">카메라를 눈높이에 고정하고 얼굴 양쪽에 고르게 빛을 받으세요. 목표마다 3장을 모으면 다음 칸으로 넘어가요.</p>
+<button id="go" class="primary" disabled>자동 촬영 시작 <span>→</span></button><div id="live" class="note"></div></div></div>
+</section>
+<section id="choose" hidden>
+<div class="sectiontitle"><div><small>02　/　취향 선택</small><h2>마음에 드는 사진이 있나요?</h2></div><button class="reset">다시 촬영</button></div>
+<p>한 장을 골라 보세요. AI 최고점과 0.05점 이내인 사진에만 취향을 반영해요. 건너뛰어도 돼요.</p>
+<div id="photos"></div>
+<div class="prefs"><div><b>평소 선호하는 쪽</b><div id="dirs"><button data-d="0" aria-pressed="true">없음</button><button data-d="1">왼얼사</button><button data-d="-1">오얼사</button></div></div>
+<label><b>취향 반영 강도　<output id="pct">30%</output></b><input type="range" id="weight" min="0" max="100" step="5" value="30"></label></div>
+<div class="bar"><div><b id="progress" role="status"></b><progress max="1" value="0"></progress></div><button id="resultBtn" class="primary">추천 결과 보기 <span>→</span></button></div>
+</section>
+<section id="result" hidden>
+<div class="sectiontitle"><div><small>03　/　내 각도</small><h2>이번 촬영의 추천 각도</h2></div><button class="reset">다시 촬영</button></div>
+<div id="cards"></div>
+<div id="compare"><div class="bar"><b>좌우 판정 비교</b><span class="fine">추천 각도는 C 모델로 계산해요.</span></div><div id="models"></div>
+<details><summary>어떻게 추천하나요?</summary><p>같은 각도에서 왼얼사 점수와 오얼사 점수를 비교합니다. 8개 점수 차이의 중앙값이 +0.05 이상이면 왼얼사, −0.05 이하이면 오얼사입니다. 비슷하면 정면과 양쪽을 모두 비교합니다. A-Q는 비교 선호도를 추가 학습한 기본 모델, A는 비교용 모델입니다. 두 모델의 사진 특징은 공유합니다.</p><p>각도는 촬영한 사진 중 해당 방향에서 C 점수가 가장 높은 사진의 목표 각도입니다. 40°는 측정 끝입니다. AI 최고점에서 0.05점 이내인 후보만 비교합니다. 선호 방향은 좌우 판정이 비슷할 때만, 선택한 사진은 같은 각도와 이웃한 5° 이내 후보에만 반영합니다. 강도 0%에서는 AI 추천을 유지합니다.</p></details></div>
+<div class="actions"><button id="edit">취향 변경</button><button id="save" class="primary">사진 17쌍과 결과 저장</button></div><p id="saved"></p>
+</section>
+<div id="error" hidden role="alert"><span></span><button class="reset">처음으로</button></div>
+<footer><span>SelfiePreference　·　KHUDA CV</span><span>사진은 저장 버튼을 눌러야 파일로 남아요.</span></footer>
+</main></body></html>

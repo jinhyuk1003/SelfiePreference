@@ -1,0 +1,24 @@
+# Keep local cameras, downloads and environments out of version control.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/prepare_models.py
+!/SelfiePreference_v3.cmd
+!/src/
+/src/*
+!/src/*.py
+!/web_v3/
+/web_v3/*
+!/web_v3/index.html
+!/web_v3/app.js
+!/web_v3/style.css
+!/web_v3/mark.svg
+!/weights/
+/weights/*
+!/weights/A.npz
+!/weights/AQ.npz
+!/weights/C.npz
+!/tests/
+/tests/*
+!/tests/test_recommendation.py
