@@ -136,33 +136,20 @@ function card(label,t,desc){
  const im=new Image();im.src=photos[t];im.alt=fmt(t);
  const copy=document.createElement('div');
  for(const [tag,text] of [['small',label],['h2',fmt(t)],['p',desc]]){
+  if(!text)continue;
   const item=document.createElement(tag);item.textContent=text;copy.append(item);
  }
  el.append(im,copy);$('cards').append(el);
 }
-function describeAngle(angle, side){
- if(favorite===angle)return '직접 고른 사진과 같아요.';
- if(favorite!==null && favorite*angle>0){
-  const delta=Math.abs(angle)-Math.abs(favorite);
-  const amount=delta>0?'더':'덜';
-  return '고른 사진보다 고개를 '+Math.abs(delta)+'° '+amount+' 돌린 각도예요.';
- }
- if(favorite!==null)return '직접 고른 사진은 '+fmt(favorite)+(favorite===0?'이에요.':'예요.');
- if(side==='비슷함')return '양쪽이 비슷해서 전체 사진 중에서 골랐어요.';
- return '이번에 찍은 사진 중 가장 잘 나온 각도예요.';
-}
 function render(s){
- const r=s.results['A-Q'];
+ const result=s.results['A-Q'];
+ const explanation=result.custom===result.angle
+  ? ''
+  : '비슷하게 잘 나온 사진들 중에서 취향을 반영해 이 각도를 골랐어요.';
  $('cards').replaceChildren();
  txt('saved','');
  $('save').disabled=false;
- card('AI 추천',r.angle,describeAngle(r.angle,r.side));
- if((favorite!==null||direction)&&Number($('weight').value)>0){
-  const description=r.angle===r.custom
-   ?'취향을 반영해도 같은 각도를 추천해요.'
-   :favorite===r.custom?'직접 고른 사진과 같아요.':'취향을 반영해 추천 각도가 바뀌었어요.';
-  card('내 취향을 반영한 추천',r.custom,description);
- }
+ card('추천 각도',result.custom,explanation);
 }
 $('edit').onclick=()=>{show('choose');poll(key)};
 $('save').onclick=async()=>{
