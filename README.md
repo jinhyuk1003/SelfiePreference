@@ -40,14 +40,9 @@ bash SelfiePreference_v3.command
 
 ## Windows에서 시작하기
 
-64비트 Python 3.12와 웹캠, Edge 또는 Chrome을 준비하세요. 이 폴더에서 PowerShell을 열고 아래 명령을 순서대로 실행합니다. 처음 설치할 때는 인터넷과 수 GB의 여유 공간이 필요합니다. CPU로 실행할 수 있습니다.
-
-~~~powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe prepare_models.py
-.\SelfiePreference_v3.cmd
-~~~
+1. GitHub의 **Code → Download ZIP**으로 받은 파일을 쓰기 가능한 폴더에 모두 압축 해제합니다.
+2. [Python 3.12 설치 페이지](https://www.python.org/downloads/release/python-31210/)에서 Windows installer (64-bit)를 설치합니다. Python 3.12가 이미 있거나 실행 환경이 포함된 Windows 체험판을 사용하면 이 단계를 건너뜁니다.
+3. **SelfiePreference_v3.cmd**를 더블클릭합니다. GitHub 소스의 첫 실행에서는 인터넷 연결과 수 GB의 여유 공간이 필요합니다. 가상환경 생성, 패키지 설치와 공개 모델 다운로드가 끝날 때까지 창을 열어 두세요.
 
 이후에는 **SelfiePreference_v3.cmd**를 더블클릭하면 됩니다. 실행 창은 사용 중 열어 두세요. 브라우저가 열리지 않으면 창에 표시된 127.0.0.1 주소에 같은 컴퓨터로 접속하세요. 종료할 때 탭과 실행 창을 모두 닫습니다.
 
