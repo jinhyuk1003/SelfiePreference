@@ -24,7 +24,7 @@ function stop(){
 function clear(){
  const old=key;key='';version++;active=false;busy=false;stop();
  if(old)api('clear','',old,true).catch(()=>{});
- $('photos').replaceChildren();$('cards').replaceChildren();$('models').replaceChildren();
+ $('photos').replaceChildren();$('cards').replaceChildren();
  photos={};favorite=null;setDir(0);$('weight').disabled=false;$('weight').value=30;txt('pct','30%');txt('saved','');
  $('go').hidden=false;$('go').disabled=true;
  $('resultBtn').disabled=false;$('start').disabled=false;$('save').disabled=false;
@@ -93,7 +93,7 @@ async function loop(id){
  }catch(e){if(key===id)fail(e)}
 }
 function progress(s){
- const v=s.loading?'모델 준비 중':s.count<17?'좌우 분석  '+s.count+' / 17':'각도 비교  '+s.scored+' / '+s.extra;
+ const v=s.loading?'분석 준비 중':s.count<17?'좌우 분석  '+s.count+' / 17':'각도 비교  '+s.scored+' / '+s.extra;
  txt('live',v);txt('progress',s.results?'분석이 끝났어요':v);
  document.querySelector('progress').value=s.results?1:s.count<17 ? .7*s.count/17:.7+.3*s.scored/Math.max(s.extra,1);
 }
@@ -140,24 +140,28 @@ function card(label,t,desc){
  }
  el.append(im,copy);$('cards').append(el);
 }
-function comparePick(target){
- if(favorite===null)return '';
- if(favorite===target)return '직접 고른 사진과 일치해요.';
- const opposite=favorite*target<0?'반대 방향 · ':'';
- return '직접 선택 '+fmt(favorite)+' · '+opposite+Math.abs(target-favorite)+'° 차이';
+function describeAngle(angle, side){
+ if(favorite===angle)return '직접 고른 사진과 같아요.';
+ if(favorite!==null && favorite*angle>0){
+  const delta=Math.abs(angle)-Math.abs(favorite);
+  const amount=delta>0?'더':'덜';
+  return '고른 사진보다 고개를 '+Math.abs(delta)+'° '+amount+' 돌린 각도예요.';
+ }
+ if(favorite!==null)return '직접 고른 사진은 '+fmt(favorite)+(favorite===0?'이에요.':'예요.');
+ if(side==='비슷함')return '양쪽이 비슷해서 전체 사진 중에서 골랐어요.';
+ return '이번에 찍은 사진 중 가장 잘 나온 각도예요.';
 }
 function render(s){
- const r=s.results['A-Q'];$('cards').replaceChildren();$('models').replaceChildren();txt('saved','');$('save').disabled=false;
- card('AI 추천  ·  A-Q + C',r.angle,comparePick(r.angle)||(r.side==='비슷함'?'좌우 차이가 작아 전체에서 골랐어요.':'이번 사진에서 '+r.side+' 쪽이 더 높았어요.')+(Math.abs(r.angle)===40?' 40°는 촬영 범위 끝이에요.':''));
+ const r=s.results['A-Q'];
+ $('cards').replaceChildren();
+ txt('saved','');
+ $('save').disabled=false;
+ card('AI 추천',r.angle,describeAngle(r.angle,r.side));
  if((favorite!==null||direction)&&Number($('weight').value)>0){
-  card('취향 반영  ·  '+$('weight').value+'%'+(r.angle===r.custom?' · AI 추천 유지':''),r.custom,comparePick(r.custom)||(r.angle===r.custom?'선호 방향을 반영해도 추천 각도는 같아요.':'선호 방향을 반영해 추천 각도가 바뀌었어요.'));
- }
- for(const name of ['A-Q','A']){
-  const v=s.results[name],row=document.createElement('div');row.className='model';
-  for(const [tag,text] of [['b',name+(name==='A-Q'?' · 기본':' · 비교')],['span',v.side],['small','좌우 차이 '+(v.gap>=0?'+':'')+v.gap.toFixed(3)],['span',fmt(v.angle)]]){
-    const el=document.createElement(tag);el.textContent=text;row.append(el);
-  }
-  $('models').append(row);
+  const description=r.angle===r.custom
+   ?'취향을 반영해도 같은 각도를 추천해요.'
+   :favorite===r.custom?'직접 고른 사진과 같아요.':'취향을 반영해 추천 각도가 바뀌었어요.';
+  card('내 취향을 반영한 추천',r.custom,description);
  }
 }
 $('edit').onclick=()=>{show('choose');poll(key)};

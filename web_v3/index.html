@@ -65,7 +65,7 @@
 </section>
 <section id="choose" hidden>
 <div class="sectiontitle"><div><small>02　/　취향 선택</small><h2>마음에 드는 사진이 있나요?</h2></div><button class="reset">다시 촬영</button></div>
-<p>한 장을 골라 보세요. AI 최고점과 0.05점 이내인 사진에만 취향을 반영해요. 건너뛰어도 돼요.</p>
+<p>가장 마음에 드는 한 장을 골라 주세요. 선택하지 않아도 추천을 받을 수 있어요.</p>
 <div id="photos"></div>
 <div class="prefs"><div><b>평소 선호하는 쪽</b><div id="dirs"><button data-d="0" aria-pressed="true">없음</button><button data-d="1">왼얼사</button><button data-d="-1">오얼사</button></div></div>
 <label><b>취향 반영 강도　<output id="pct">30%</output></b><input type="range" id="weight" min="0" max="100" step="5" value="30"></label></div>
@@ -74,8 +74,11 @@
 <section id="result" hidden>
 <div class="sectiontitle"><div><small>03　/　내 각도</small><h2>이번 촬영의 추천 각도</h2></div><button class="reset">다시 촬영</button></div>
 <div id="cards"></div>
-<div id="compare"><div class="bar"><b>좌우 판정 비교</b><span class="fine">추천 각도는 C 모델로 계산해요.</span></div><div id="models"></div>
-<details><summary>어떻게 추천하나요?</summary><p>같은 각도에서 왼얼사 점수와 오얼사 점수를 비교합니다. 8개 점수 차이의 중앙값이 +0.05 이상이면 왼얼사, −0.05 이하이면 오얼사입니다. 비슷하면 정면과 양쪽을 모두 비교합니다. A-Q는 비교 선호도를 추가 학습한 기본 모델, A는 비교용 모델입니다. 두 모델의 사진 특징은 공유합니다.</p><p>각도는 촬영한 사진 중 해당 방향에서 C 점수가 가장 높은 사진의 목표 각도입니다. 40°는 측정 끝입니다. AI 최고점에서 0.05점 이내인 후보만 비교합니다. 선호 방향은 좌우 판정이 비슷할 때만, 선택한 사진은 같은 각도와 이웃한 5° 이내 후보에만 반영합니다. 강도 0%에서는 AI 추천을 유지합니다.</p></details></div>
+<details id="compare">
+  <summary>어떻게 추천하나요?</summary>
+  <p>같은 각도에서 찍은 양쪽 얼굴을 비교한 뒤, 더 잘 나온 쪽에서 한 장을 골라요. 양쪽이 비슷하면 정면을 포함해 모든 사진을 살펴봐요.</p>
+  <p>비슷하게 잘 나온 사진이 여러 장이면 고른 사진과 선호하는 방향을 참고해요.</p>
+</details>
 <div class="actions"><button id="edit">취향 변경</button><button id="save" class="primary">사진 17쌍과 결과 저장</button></div><p id="saved"></p>
 </section>
 <div id="error" hidden role="alert"><span></span><button class="reset">처음으로</button></div>
